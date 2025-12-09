@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Latam - Torneos Gaming</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url("fondo.jpg") no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+
+        header {
+            background-color: rgba(26, 26, 26, 0.85);
+            padding: 20px;
+            text-align: center;
+            font-size: 32px;
+            color: #ff3d00;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            position: relative; /* Para posicionar el botón de música */
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: rgba(34, 34, 34, 0.85);
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            margin: 0 10px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #ff3d00;
+            color: #fff;
+        }
+
+        section {
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: auto;
+            background-color: rgba(26, 26, 26, 0.85);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            color: #ff3d00;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: #ff3d00;
+            color: #fff;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #e63600;
+        }
+
+        footer {
+            background-color: rgba(34, 34, 34, 0.85);
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        /* --- Selección visual de juegos --- */
+        .game-select {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .game-option {
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, filter 0.3s ease, border 0.3s ease;
+            padding: 10px;
+            border-radius: 12px;
+            border: 3px solid transparent;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .game-option img {
+            width: 140px;
+            transition: transform 0.3s ease;
+        }
+
+        .game-option:hover {
+            transform: scale(1.1);
+            filter: brightness(1.3);
+        }
+
+        .game-option.selected {
+            border: 3px solid #ff3d00;
+            filter: brightness(1.4);
+            transform: scale(1.15);
+        }
+
+        .torneos {
+            margin-top: 20px;
+        }
+
+        .torneo {
+            border: 1px solid #ff3d00;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .torneo h3 {
+            margin: 0;
+            color: #ff3d00;
+        }
+
+        /* --- BOTÓN MÚSICA --- */
+        #btnMusica {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            padding: 8px 15px;
+            background-color: #008cba;
+            color: #fff;
+            font-size: 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #btnMusica:hover {
+            background-color: #007bb5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🎵 Música de fondo -->
+    <audio id="musicaFondo" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+        Tu navegador no soporta el audio.
+    </audio>
+
+    <header>
+        Nexus Latam
+        <button id="btnMusica">▶️ Iniciar Música</button>
+    </header>
+
+    <nav>
+        <a href="#crear-torneo">Crear Torneo</a>
+        <a href="#unirse-torneo">Unirse a Torneo</a>
+        <a href="#torneos">Torneos Activos</a>
+    </nav>
+
+    <!-- ==============================
+           CREAR TORNEO
+    ================================= -->
+    <section id="crear-torneo">
+        <h2>Crear un Torneo</h2>
+        <form id="formCrearTorneo">
+
+            <label for="nombreTorneo">Nombre del Torneo</label>
+            <input type="text" id="nombreTorneo" required>
+
+            <label>Selecciona un juego</label>
+
+            <div class="game-select">
+                <div class="game-option" data-value="Fortnite">
+                    <img src="fornite2.jpg">
+                    <p>Fortnite</p>
+                </div>
+
+                <div class="game-option" data-value="Valorant">
+                    <img src="valorant.png">
+                    <p>Valorant</p>
+                </div>
+            </div>
+
+            <input type="hidden" id="juego" required>
+
+            <label for="precio">Precio de inscripción (USD)</label>
+            <input type="number" id="precio" min="0" required>
+
+            <button type="submit">Crear Torneo</button>
+        </form>
+    </section>
+
+    <!-- ==============================
+           UNIRSE A TORNEO
+    ================================= -->
+    <section id="unirse-torneo">
+        <h2>Unirse a un Torneo</h2>
+        <form id="formUnirseTorneo">
+
+            <label for="torneoSeleccionado">Selecciona un Torneo</label>
+            <select id="torneoSeleccionado" required>
+                <option value="">No hay torneos aún</option>
+            </select>
+
+            <label for="usuarioID">ID de Usuario</label>
+            <input type="text" id="usuarioID" required>
+
+            <label for="rango">Rango</label>
+            <input type="text" id="rango" required>
+
+            <label for="clip">Enlace del clip de juego</label>
+            <input type="url" id="clip" placeholder="https://">
+
+            <button type="submit">Unirse al Torneo</button>
+        </form>
+    </section>
+
+    <!-- ==============================
+             TORNEOS ACTIVOS
+    ================================= -->
+    <section id="torneos">
+        <h2>Torneos Activos</h2>
+        <div class="torneos" id="listaTorneos">
+            <p>No hay torneos activos todavía.</p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Nexus Latam - Torneos de Fortnite y Valorant
+    </footer>
+
+    <script>
+        /* ==========================
+           Música de fondo
+        ========================== */
+        const musicaFondo = document.getElementById('musicaFondo');
+        const btnMusica = document.getElementById('btnMusica');
+        let isPlaying = false;
+
+        btnMusica.addEventListener('click', () => {
+            if (isPlaying) {
+                musicaFondo.pause();
+                btnMusica.textContent = '▶️ Iniciar Música';
+            } else {
+                musicaFondo.play().catch(error => {
+                    console.error("Error al reproducir el audio:", error);
+                    alert("No se pudo iniciar la música. Revisa si 'musica.mp3' está en la misma carpeta.");
+                });
+                btnMusica.textContent = '⏸️ Pausar Música';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        /* ==========================
+           Selección de juego con logos
+        ========================== */
+        const gameOptions = document.querySelectorAll('.game-option');
+        const inputJuego = document.getElementById('juego');
+
+        gameOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                gameOptions.forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+                inputJuego.value = option.dataset.value;
+            });
+        });
+
+        /* ==========================
+           Sistema de torneos
+        ========================== */
+        const formCrearTorneo = document.getElementById('formCrearTorneo');
+        const formUnirseTorneo = document.getElementById('formUnirseTorneo');
+        const listaTorneos = document.getElementById('listaTorneos');
+        const torneoSeleccionado = document.getElementById('torneoSeleccionado');
+
+        let torneos = [];
+
+        formCrearTorneo.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const nombre = document.getElementById('nombreTorneo').value;
+            const juego = document.getElementById('juego').value;
+            const precio = document.getElementById('precio').value;
+
+            const nuevoTorneo = { nombre, juego, precio, jugadores: [] };
+
+            torneos.push(nuevoTorneo);
+            actualizarTorneos();
+            formCrearTorneo.reset();
+            inputJuego.value = "";
+            gameOptions.forEach(o => o.classList.remove('selected'));
+
+            alert('Torneo creado con éxito');
+        });
+
+        formUnirseTorneo.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const torneoIndex = torneoSeleccionado.value;
+            if (torneoIndex === '') return alert('Selecciona un torneo');
+
+            const usuarioID = document.getElementById('usuarioID').value;
+            const rango = document.getElementById('rango').value;
+            const clip = document.getElementById('clip').value;
+
+            const jugador = { usuarioID, rango, clip };
+
+            torneos[torneoIndex].jugadores.push(jugador);
+            actualizarTorneos();
+            formUnirseTorneo.reset();
+
+            alert('Te has unido al torneo');
+        });
+
+        function actualizarTorneos() {
+            listaTorneos.innerHTML = '';
+            torneoSeleccionado.innerHTML = '<option value="">Selecciona un torneo</option>';
+
+            torneos.forEach((torneo, index) => {
+                torneoSeleccionado.innerHTML += `<option value="${index}">${torneo.nombre} (${torneo.juego}) - $${torneo.precio}</option>`;
+
+                const div = document.createElement('div');
+                div.classList.add('torneo');
+                div.innerHTML = `
+                    <h3>${torneo.nombre} (${torneo.juego})</h3>
+                    <p>Precio: $${torneo.precio}</p>
+                    <p>Jugadores inscritos: ${torneo.jugadores.length}</p>
+                    <ul>
+                        ${torneo.jugadores.map(j => `<li>${j.usuarioID} - ${j.rango} - <a href="${j.clip}" target="_blank">Clip</a></li>`).join('')}
+                    </ul>
+                `;
+                listaTorneos.appendChild(div);
+            });
+        }
+    </script>
+
+</body>
+</html>
